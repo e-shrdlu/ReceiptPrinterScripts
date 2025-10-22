@@ -113,6 +113,7 @@ def main():
     CMD_STR = get_ESC_command_str(img, receipt_width, vertical_bits_in_stripe)
     if args.cut_paper:
         CMD_STR += b"\n\n\n\n\x1b\x69"
+    CMD_STR += b"\xb1@" # reset formatting changes we've made
     sys.stdout.buffer.write(CMD_STR)
 
 if __name__ == "__main__":
